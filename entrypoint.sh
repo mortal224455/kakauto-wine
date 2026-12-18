@@ -55,6 +55,9 @@ if [ ! -f "$APP_DIR/$APP_NAME" ] || [ "${REFRESH_APP:-0}" = "1" ]; then
   cp -R "$APP_SRC"/. "$APP_DIR"/
   chown -R root:root "$APP_DIR"
 fi
+# 원본(NAS)이 읽기 전용(-r-x)이면 복사본도 읽기 전용이 되어, wine 이 '읽기 전용 파일'로 보고
+# 자동 업데이트의 덮어쓰기/삭제를 거부한다. 매 시작 시 쓰기 권한을 보장한다.
+chmod -R u+w "$APP_DIR" 2>/dev/null || true
 cd "$APP_DIR"
 # 종료되면 5초 후 자동 재실행
 while true; do

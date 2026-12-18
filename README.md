@@ -70,6 +70,7 @@ Dockhand 의 스택 편집기는 `build: .` 를 쓸 수 없어서 **이미지를
 | `wine: '/data' is not owned by you` | NAS 공유 폴더 소유자가 root 가 아님 | Wine 설정을 Docker 볼륨(`/wine`)으로 이동 |
 | `카카오토 마이서버 실행 오류: 연결된 폴더에는 업데이트할 수 없습니다.` | 앱이 `Z:` 매핑 폴더(`/data/app`)에서 실행되는 것을 거부 | `data/app` 을 `C:\kakauto` 로 복사해 실행 |
 | `Font '?' cannot be found.` | 앱이 `맑은 고딕`, 기본 글꼴(`MS Shell Dlg`→`Tahoma`→`Microsoft Sans Serif`)을 요청하는데 컨테이너에 없음 (Wine GDI+ 는 이름을 직접 대조) | `fonts-wine` 설치 + 나눔 글꼴 기반 별칭 글꼴 생성 |
+| 앱 자동 업데이트(파일 교체) 실패 | 원본이 읽기 전용(`-r-x`)이라 복사본도 읽기 전용 → wine 이 덮어쓰기 거부 (**추정**) | 시작 시 `chmod -R u+w C:\kakauto` |
 | `SQL logic error: no such table: SERVER_CONFIG` | 글꼴 오류로 앱이 초기화 도중 멈추며 빈 `myserver.db` 가 남은 것으로 **추정** | 빈 DB(4096바이트)를 지우고 재시작 |
 
 ### 진단 스크립트
