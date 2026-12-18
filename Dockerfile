@@ -18,7 +18,7 @@ RUN sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.lis
 
 # Windows 글꼴 이름(맑은 고딕, Consolas 등) 별칭 글꼴: wine GDI+ 는 이름을 직접 대조하므로 필요
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3-fonttools \
+ && apt-get install -y --no-install-recommends python3-fonttools fonts-wine \
  && rm -rf /var/lib/apt/lists/*
 COPY make_font_aliases.py /tmp/make_font_aliases.py
 RUN python3 /tmp/make_font_aliases.py && fc-cache -f && rm /tmp/make_font_aliases.py

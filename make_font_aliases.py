@@ -18,6 +18,15 @@ ALIASES = [
     ("Dotum", "돋움", {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
     ("Segoe UI", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
     ("Consolas", None, {"Regular": "NanumGothicCoding.ttf", "Bold": "NanumGothicCodingBold.ttf"}),
+    ("Courier New", None, {"Regular": "NanumGothicCoding.ttf", "Bold": "NanumGothicCodingBold.ttf"}),
+    # WinForms 기본 글꼴 탐색 순서: MS Shell Dlg -> Tahoma -> Microsoft Sans Serif (모두 없으면 'Font cannot be found')
+    ("Tahoma", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("Microsoft Sans Serif", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("MS Shell Dlg", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("MS Shell Dlg 2", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("Arial", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("Verdana", None, {"Regular": "NanumGothic.ttf", "Bold": "NanumGothicBold.ttf"}),
+    ("Times New Roman", None, {"Regular": "NanumMyeongjo.ttf", "Bold": "NanumMyeongjoBold.ttf"}),
 ]
 STRIP = (1, 2, 3, 4, 6, 16, 17, 21, 22)
 
