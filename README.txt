@@ -17,5 +17,5 @@
 - 프로그램이 쓰는 포트는 프로그램 설정 화면에서 확인. host 네트워크라 별도 포트 매핑 불필요.
   DSM 방화벽을 쓰면 해당 포트와 6080 허용 필요.
 - 6080은 LAN 내부에서만 사용 권장 (외부 공개 시 리버스 프록시 + 인증 필수).
-- .NET 설치가 실패하면 USE_DOTNET48=0 으로 바꾸고(wine-mono 사용) data/.wine_ready 와
-  data/wine 을 지운 뒤 재시작.
+- .NET 설치가 실패하면 USE_DOTNET48=0 으로 바꾸고(wine-mono 사용) wine 볼륨(wineprefix)을 삭제한 뒤 재시작.
+  (Dockhand/Container Manager 에서 스택 삭제 시 볼륨 삭제 옵션 선택, 또는 docker volume rm)

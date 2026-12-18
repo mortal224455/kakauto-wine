@@ -10,5 +10,9 @@ services:
       - VNC_PASSWORD=여기에_비밀번호_변경
       - USE_DOTNET48=1
     volumes:
-      - ./data:/data
+      - ./data:/data        # 앱 파일(data/app)
+      - wineprefix:/wine    # wine 설정 (Docker 볼륨)
     shm_size: "1gb"
+
+volumes:
+  wineprefix:

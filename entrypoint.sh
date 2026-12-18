@@ -12,14 +12,12 @@ fluxbox &
 x11vnc -display :0 -forever -shared -passwd "$VNC_PASSWORD" -rfbport 5900 -bg -o /tmp/x11vnc.log
 websockify --web=/usr/share/novnc 6080 localhost:5900 &
 
-# NAS 볼륨의 소유자가 root 가 아니면 wine 이 프리픽스 생성을 거부하므로 소유권을 맞춘다.
-# (/data 자체와 /data/wine 만 변경하고, 앱 파일(/data/app)은 건드리지 않는다)
-mkdir -p /data/wine
-chown root:root /data
-chown -R root:root /data/wine
+# Wine 프리픽스는 Docker 전용 볼륨(/wine)에 둔다. (Synology 공유 폴더 위에서는 wine 이 멈추거나 실패함)
+mkdir -p /wine
+chown -R root:root /wine
 
 # Wine 프리픽스 최초 1회 초기화 (볼륨에 저장되어 재시작 시 생략)
-if [ ! -f /data/.wine_ready ]; then
+if [ ! -f /wine/.wine_ready ]; then
   echo ">>> Wine 프리픽스 초기화 중..."
   wineboot -u
   if [ "$USE_DOTNET48" = "1" ]; then
@@ -27,7 +25,7 @@ if [ ! -f /data/.wine_ready ]; then
     winetricks -q dotnet48
   fi
   winetricks -q cjkfonts || true
-  touch /data/.wine_ready
+  touch /wine/.wine_ready
 fi
 
 # 실행 파일 자동 탐색: data/app 바로 아래든 하위 폴더든 KakautoMyServer.exe 를 찾는다.

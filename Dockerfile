@@ -4,7 +4,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     LANG=ko_KR.UTF-8 LC_ALL=ko_KR.UTF-8 \
     DISPLAY=:0 \
     WINEARCH=win32 \
-    WINEPREFIX=/data/wine \
+    WINEPREFIX=/wine \
     WINEDEBUG=-all
 
 RUN sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.list.d/debian.sources \
@@ -18,5 +18,5 @@ RUN sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.lis
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
-VOLUME /data
+VOLUME /data /wine
 ENTRYPOINT ["/entrypoint.sh"]
