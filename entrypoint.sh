@@ -17,12 +17,32 @@ mkdir -p /wine
 chown -R root:root /wine
 
 # Wine 프리픽스 최초 1회 초기화 (볼륨에 저장되어 재시작 시 생략)
+# winetricks 는 .NET 설치가 실패해도 성공(0)으로 끝나는 경우가 있어, 결과 파일(mscoree.dll)을 직접 확인한다.
+# 확인에 실패하면 프리픽스를 비우고 한 번 더 시도하고, 그래도 안 되면 .wine_ready 를 만들지 않고 멈춘다.
+dotnet_ok() { [ "$USE_DOTNET48" != "1" ] || [ -f /wine/drive_c/windows/system32/mscoree.dll ]; }
+
 if [ ! -f /wine/.wine_ready ]; then
-  echo ">>> Wine 프리픽스 초기화 중..."
-  wineboot -u
-  if [ "$USE_DOTNET48" = "1" ]; then
-    echo ">>> .NET Framework 4.8 설치 중 (10~20분 소요될 수 있음)..."
-    winetricks -q dotnet48
+  ok=0
+  for attempt in 1 2; do
+    if [ "$attempt" = "2" ]; then
+      echo ">>> .NET 설치가 확인되지 않아 프리픽스를 비우고 다시 시도합니다."
+      wineserver -k 2>/dev/null || true
+      find /wine -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+    fi
+    echo ">>> Wine 프리픽스 초기화 중... (시도 $attempt/2)"
+    wineboot -u || true
+    if [ "$USE_DOTNET48" = "1" ]; then
+      echo ">>> .NET Framework 4.8 설치 중 (10~20분 소요될 수 있음)..."
+      winetricks -q dotnet48 || true
+      wineserver -w 2>/dev/null || true
+    fi
+    if dotnet_ok; then ok=1; break; fi
+    echo "!!! .NET 설치 확인 실패: /wine/drive_c/windows/system32/mscoree.dll 이 없습니다."
+  done
+  if [ "$ok" != "1" ]; then
+    echo "!!! .NET 4.8 설치에 두 번 실패했습니다. 프리픽스를 쓰지 않고 대기합니다."
+    echo "    USE_DOTNET48=0 으로 바꾸거나 로그를 확인한 뒤 wine 볼륨을 삭제하고 다시 시작하세요."
+    tail -f /dev/null
   fi
   winetricks -q cjkfonts || true
   touch /wine/.wine_ready
