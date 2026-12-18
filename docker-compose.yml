@@ -1,0 +1,14 @@
+services:
+  kakauto:
+    build: .
+    container_name: kakauto-wine
+    restart: unless-stopped
+    # 앱이 사용하는 포트를 아직 알 수 없어 host 네트워크 사용 (noVNC: 6080)
+    network_mode: host
+    environment:
+      - TZ=Asia/Seoul
+      - VNC_PASSWORD=여기에_비밀번호_변경
+      - USE_DOTNET48=1
+    volumes:
+      - ./data:/data
+    shm_size: "1gb"
