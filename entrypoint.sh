@@ -42,10 +42,23 @@ while [ -z "$APP_EXE" ]; do
 done
 echo ">>> 실행 파일: $APP_EXE"
 
-cd "$(dirname "$APP_EXE")"
+# 카카오토는 '연결된 폴더'(Z: 매핑 등)에서는 업데이트할 수 없다며 실행을 거부한다.
+# 그래서 앱을 Wine 의 C: 드라이브(/wine/drive_c/kakauto)로 복사해 거기서 실행한다.
+# - 최초 1회만 복사한다. 이후 자동 업데이트는 복사본에 적용된다.
+# - 원본(data/app)을 새 버전으로 교체했다면 REFRESH_APP=1 로 한 번 재시작하면 다시 복사한다.
+APP_SRC="$(dirname "$APP_EXE")"
+APP_NAME="$(basename "$APP_EXE")"
+APP_DIR="/wine/drive_c/kakauto"
+if [ ! -f "$APP_DIR/$APP_NAME" ] || [ "${REFRESH_APP:-0}" = "1" ]; then
+  echo ">>> 앱 복사: $APP_SRC -> $APP_DIR"
+  mkdir -p "$APP_DIR"
+  cp -R "$APP_SRC"/. "$APP_DIR"/
+  chown -R root:root "$APP_DIR"
+fi
+cd "$APP_DIR"
 # 종료되면 5초 후 자동 재실행
 while true; do
-  wine "$APP_EXE" || true
+  wine "C:\\kakauto\\$APP_NAME" || true
   echo ">>> 프로그램 종료됨, 5초 후 재실행"
   sleep 5
 done
