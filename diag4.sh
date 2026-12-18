@@ -3,7 +3,7 @@
 # 사용: (Dockhand 에서 kakauto-wine 스택을 먼저 중지)  sudo sh diag4.sh
 VOL="${VOL:-$(docker volume ls -q | grep wineprefix | head -n 1)}"
 echo "wine volume: $VOL"
-docker run --rm --network host --shm-size 1g -v "$VOL":/wine --entrypoint bash kakauto-wine:local -s <<'INNER'
+docker run --rm -i --network host --shm-size 1g -v "$VOL":/wine --entrypoint bash kakauto-wine:local -s <<'INNER'
 echo "== 설치된 글꼴(fc-list 계열 이름)"; fc-list : family | sort -u | head -40
 Xvfb :0 -screen 0 1280x800x24 >/dev/null 2>&1 &
 sleep 2
